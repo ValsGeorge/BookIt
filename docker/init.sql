@@ -1,0 +1,1 @@
+CREATE DATABASE bookit_test;
