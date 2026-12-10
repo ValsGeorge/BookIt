@@ -1,0 +1,21 @@
+model Role {
+  name        String           @id          // "CLIENT", "STAFF", "ADMIN"
+  description String?
+  users       User[]
+  permissions RolePermission[]
+}
+
+model Permission {
+  key         String           @id          // "booking:cancel:any"
+  description String?
+  roles       RolePermission[]
+}
+
+model RolePermission {
+  roleName      String
+  permissionKey String
+  role          Role       @relation(fields: [roleName], references: [name], onDelete: Cascade)
+  permission    Permission @relation(fields: [permissionKey], references: [key], onDelete: Cascade)
+
+  @@id([roleName, permissionKey])
+}
