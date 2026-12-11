@@ -6,4 +6,5 @@ model User {
   role      Role     @relation(fields: [roleName], references: [name])
   roleName  String   @default("CLIENT")
   createdAt DateTime @default(now())
+  refreshTokens RefreshToken[]
 }
