@@ -3,7 +3,6 @@ import { z } from 'zod';
 const envSchema = z.object({
   DATABASE_URL: z.url(),
   PORT: z.coerce.number().default(3000),
-  JWT_SECRET: z.string().min(8),
   SMTP_HOST: z.string(),
   SMTP_PORT: z.coerce.number(),
   JWT_ACCESS_SECRET: z.string().min(8),
